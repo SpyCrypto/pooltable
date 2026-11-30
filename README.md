@@ -1,6 +1,6 @@
 # POOLTABLE (PTBL)
 
-<img width="1243" height="1265" alt="SPYBRANDS Billiards Logo Rack" src="https://github.com/user-attachments/assets/c5f25775-95f1-4b1e-8715-0eafde7d31cb" />
+![POOLTABLE PTBL - BREAK THE BLOCK](PTBL-SpyBrands.png)
 
 **Strengthen Cardano through community infrastructure.**
 
