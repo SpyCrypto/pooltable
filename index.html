@@ -31,9 +31,61 @@ section{padding:40px 0;scroll-margin-top:100px}.sectionhead{display:flex;align-i
 .note{font-size:.8rem;color:#91a79a;line-height:1.65;text-align:center;padding:30px 0 44px;border-top:1px solid var(--line);margin-top:25px}
 @media(max-width:760px){section{scroll-margin-top:140px}.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0}.navlinks{width:100%;justify-content:center;gap:15px;flex-wrap:wrap}.stats{grid-template-columns:repeat(2,1fr)}.pillars,.steps{grid-template-columns:1fr}.hero{padding-top:35px}.rack{border-width:5px;padding:8px}.rackinner{padding:18px 8px}}
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat{padding:14px 8px}.stat strong{font-size:1.35rem}}
+
+/* Pool hall arrival experience */
+body{overflow-x:hidden}
+body.entering .hall-gate{opacity:0;visibility:hidden;pointer-events:none}
+.hall-gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:#06130f;transition:opacity .9s ease,visibility .9s ease}
+.hall-room{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,rgba(227,177,99,.22),transparent 36%),linear-gradient(180deg,#101b17 0%,#07140f 65%,#100d09 100%)}
+.hall-room:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12%,rgba(255,255,255,.025) 12.2% 12.5%,transparent 12.7% 25%),linear-gradient(180deg,transparent 58%,rgba(0,0,0,.55));opacity:.7}
+.hall-sign{position:absolute;top:9%;left:50%;transform:translateX(-50%);width:min(560px,82vw);padding:18px 22px;text-align:center;border:2px solid #b98245;background:linear-gradient(180deg,#1b211b,#090e0b);box-shadow:0 0 30px #d89a4c33,inset 0 0 22px #000;color:#e8bd70;letter-spacing:.24em;font-weight:950;text-shadow:0 0 18px #d9a14e;z-index:2}
+.hall-sign small{display:block;color:#dce6df;font-size:.62rem;letter-spacing:.48em;margin-top:8px}
+.hall-lamp{position:absolute;top:0;left:50%;width:3px;height:22%;background:#6f5838}
+.hall-lamp:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);width:clamp(120px,22vw,240px);height:18px;border-radius:50%;background:#f5d89a;box-shadow:0 8px 65px 30px #d5a45a55}
+.hall-lamp.left{left:22%;height:28%}.hall-lamp.right{left:78%;height:28%}
+.hall-table{position:absolute;bottom:19%;width:clamp(190px,29vw,350px);height:clamp(100px,15vw,170px);border:12px solid #75401f;border-radius:10px;background:radial-gradient(ellipse,#126447,#073b2b 75%);box-shadow:0 22px 0 #432312,0 35px 30px #000b,inset 0 0 0 2px #d39a5a}
+.hall-table:before,.hall-table:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#090b09;box-shadow:inset 0 2px 4px #777}
+.hall-table:before{top:-8px;left:-8px}.hall-table:after{top:-8px;right:-8px}
+.hall-table.center{left:50%;transform:translateX(-50%);bottom:14%;width:clamp(230px,38vw,440px);height:clamp(120px,19vw,205px);z-index:1}
+.hall-table.left{left:-7%;transform:perspective(500px) rotateY(16deg) scale(.72);bottom:24%;opacity:.8}
+.hall-table.right{right:-7%;transform:perspective(500px) rotateY(-16deg) scale(.72);bottom:24%;opacity:.8}
+.hall-floor{position:absolute;bottom:-13%;left:-15%;width:130%;height:45%;transform:perspective(320px) rotateX(58deg);transform-origin:top;background:repeating-linear-gradient(90deg,#25180f 0 90px,#382417 91px 94px),repeating-linear-gradient(0deg,transparent 0 54px,#100d09 55px 58px);border-top:8px solid #654020;box-shadow:0 -15px 50px #000}
+.hall-door{position:absolute;inset:0;z-index:3;display:flex;pointer-events:none}
+.hall-door:before,.hall-door:after{content:"";width:50%;height:100%;background:linear-gradient(90deg,#160e09,#563018 18%,#24150d 92%);border:8px ridge #956033;box-shadow:inset 0 0 35px #000;transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
+.hall-door:before{transform-origin:left}.hall-door:after{transform-origin:right}
+body.entering .hall-door:before{transform:perspective(900px) rotateY(-105deg)}
+body.entering .hall-door:after{transform:perspective(900px) rotateY(105deg)}
+.hall-welcome{position:relative;z-index:4;text-align:center;width:min(640px,90vw);padding:30px 24px;margin-top:12vh;background:linear-gradient(180deg,rgba(4,17,12,.86),rgba(4,17,12,.5));border:1px solid #d6a45b66;box-shadow:0 20px 70px #0008}
+.hall-welcome .eyebrow{color:#e8bd70}
+.hall-welcome h1{font-size:clamp(2.5rem,8vw,5.5rem);line-height:.9;margin:18px 0 12px;letter-spacing:.08em;color:#f2eee2;text-shadow:0 4px 18px #000}
+.hall-welcome p{color:#d7ded6;line-height:1.7;margin:0 auto 22px;max-width:440px}
+.enter-button{appearance:none;border:1px solid #f1d58f;border-radius:999px;padding:15px 28px;background:linear-gradient(180deg,#f0d18a,#b97a35);color:#1b2119;font-weight:950;letter-spacing:.13em;cursor:pointer;box-shadow:0 6px 0 #70451f,0 12px 28px #0008}
+.enter-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.hall-hint{display:block;color:#c1c9c1;font-size:.72rem;letter-spacing:.16em;margin-top:16px}
+@media(max-width:600px){.hall-sign{top:7%;padding:13px 10px}.hall-welcome{margin-top:14vh;padding:24px 16px}.hall-table.left{left:-23%}.hall-table.right{right:-23%}.hall-table.center{bottom:12%}}
+@media(prefers-reduced-motion:reduce){.hall-gate,.hall-door:before,.hall-door:after{transition:none}}
+
 </style>
 </head>
 <body>
+
+<div class="hall-gate" id="hallGate" role="dialog" aria-modal="true" aria-labelledby="hallTitle">
+  <div class="hall-room" aria-hidden="true">
+    <div class="hall-sign">SPYBRANDS <small>THE POOLTABLE SOCIAL CLUB</small></div>
+    <div class="hall-lamp left"></div><div class="hall-lamp"></div><div class="hall-lamp right"></div>
+    <div class="hall-table left"></div><div class="hall-table right"></div><div class="hall-table center"></div>
+    <div class="hall-floor"></div>
+  </div>
+  <div class="hall-welcome">
+    <div class="eyebrow">Cardano community · Since the first break</div>
+    <h1 id="hallTitle">POOLTABLE</h1>
+    <p>Come on in. Grab a cue, meet the community, and find your place around the table.</p>
+    <button class="enter-button" id="enterHall" type="button">ENTER THE POOL HALL&nbsp; 🎱</button>
+    <span class="hall-hint">GOOD PEOPLE · GOOD GAMES · OPEN NETWORKS</span>
+  </div>
+  <div class="hall-door" aria-hidden="true"></div>
+</div>
+
 <header><div class="wrap nav"><a class="brand" href="#">🎱 <b>POOL</b>TABLE</a><nav class="navlinks" aria-label="Main navigation"><a href="#about">Our table</a><a href="#pool">The pool</a><a href="#delegate">Join in</a><a href="#links">Resources</a><a class="cta" href="#delegate">Rack 'em up</a></nav></div></header>
 <main>
 <div class="wrap hero">
@@ -69,5 +121,21 @@ section{padding:40px 0;scroll-margin-top:100px}.sectionhead{display:flex;align-i
 <div class="note">POOLTABLE · PTBL · CARDANO MAINNET · OPERATED BY SPYBRANDS<br><strong style="color:#e5b94d;letter-spacing:.16em">BREAK THE BLOCK.</strong><br>Independent community infrastructure. Staking involves variable rewards and network risks. No guaranteed returns.</div>
 </div>
 </main>
+
+<script>
+(() => {
+  const gate = document.getElementById('hallGate');
+  const enter = document.getElementById('enterHall');
+  if (!gate || !enter) return;
+  document.body.style.overflow = 'hidden';
+  enter.addEventListener('click', () => {
+    document.body.classList.add('entering');
+    document.body.style.overflow = '';
+    gate.setAttribute('aria-hidden', 'true');
+    window.setTimeout(() => gate.remove(), 1000);
+  }, { once: true });
+})();
+</script>
+
 </body>
 </html>
