@@ -1,196 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PoolTable — PTBL | Spy Brands</title>
-<meta name="description" content="PoolTable (PTBL): Spy Brands-operated Cardano stake pool. BREAK THE BLOCK.">
+<title>PoolTable (PTBL) | SpyBrands</title>
+<meta name="description" content="PoolTable is community infrastructure for Cardano. Observe, build, connect. BREAK THE BLOCK.">
+<meta name="theme-color" content="#08251d">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-  :root{
-    --blue:#1da7fa; --blue-2:#0af; --stag:#29b6f6;
-    --ink:#0c1220; --felt:#0f4c3a; --wood:#8d6e63; --wooddark:#5d4037;
-    --silver:#cfd6e0; --chrome:#e8edf3;
-    --b1:#ffeb3b; --b2:#2962ff; --b3:#d50000; --b4:#aa00ff;
-    --b5:#ff6d00; --b6:#00c853; --b7:#b71c1c; --b8:#181818;
-  }
-  *{margin:0;box-sizing:border-box}
-  body{
-    font-family:"Arial Black","Arial Narrow",Arial,system-ui,sans-serif;
-    color:#eef2f7; background:
-      radial-gradient(1100px 560px at 22% -12%, #124a6e 0%, transparent 58%),
-      radial-gradient(900px 500px at 82% 108%, #0e3a55 0%, transparent 55%),
-      linear-gradient(180deg,#0b1224 0%,#060a14 100%);
-    min-height:100vh; display:flex; flex-direction:column; align-items:center;
-    justify-content:flex-start; text-align:center; padding:3.4rem 1.5rem;
-  }
-  .logo{width:min(620px,94vw); max-width:620px}
-  .logo svg{width:100%;height:auto;display:block}
-  .table{width:min(420px,92vw);margin:1.6rem auto 0}
-  .table svg{width:100%;height:auto;display:block;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
-  .ball{width:13px;height:13px;border-radius:50%;box-shadow:inset -2px -2px 3px rgba(0,0,0,.5)}
-  .b1{background:#f5c518}.b2{background:var(--blue)}.b3{background:#e03e3e}.b4{background:#7b4fd8}
-  .b5{background:#f28c28}.b6{background:#22a06b}.b8{background:#111;background-image:radial-gradient(circle at 35% 30%,#333,#000 70%)}
-  .spy{margin-top:1.6rem;color:#cdd6e6;font-weight:700;letter-spacing:.35em;font-size:.78rem;font-family:"Arial Narrow",Arial,sans-serif}
-  .spy span{color:var(--stag)}
-
-  /* content sections below the hero */
-  .content{width:min(760px,94vw);margin-top:3.2rem;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .content h2{
-    font-family:"Arial Black","Arial Narrow",Arial,sans-serif;font-size:1.05rem;color:#fff;
-    letter-spacing:.22em;text-transform:uppercase;margin:2.2rem 0 1rem;
-    display:flex;align-items:center;gap:.8rem;
-  }
-  .content h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(41,182,246,.4),transparent)}
-  .cards{display:grid;grid-template-columns:repeat(2,200px);gap:28px;justify-content:center}
-  .card{
-    width:200px;height:200px;border-radius:50%;
-    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:34px 20px;
-    color:#0a1220;
-  }
-  /* cue-ball sphere — glossy white cue ball with hard specular highlight */
-  .card::before{
-    content:"";position:absolute;inset:0;border-radius:50%;z-index:0;
-    background:
-      radial-gradient(circle at 29% 22%, #ffffff 0%, #ffffff 9%, #f4f7fa 22%, #dfe5ec 48%, #c2cbd6 74%, #a9b4c2 94%, #9aa5b5 100%);
-    box-shadow:
-      inset -16px -20px 40px rgba(96,108,124,.6),
-      inset 12px 16px 26px rgba(255,255,255,.85),
-      inset -4px -4px 8px rgba(120,132,148,.5),
-      0 16px 30px rgba(0,0,0,.55);
-  }
-  /* hard specular dot (cue-ball sheen) */
-  .card .ball-sheen{position:absolute;width:30px;height:18px;border-radius:50%;top:36px;left:48px;z-index:1;background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);transform:rotate(-24deg)}
-  /* faint number-ring */
-  .card::after{
-    content:"";position:absolute;inset:11px;border-radius:50%;z-index:1;
-    border:2px solid rgba(8,16,28,.16);
-    box-shadow:inset 0 0 4px rgba(255,255,255,.6);
-  }
-  .card>*{position:relative;z-index:2}
-  .card .k{font-size:.62rem;letter-spacing:.18em;color:#2a3644;text-transform:uppercase;margin-bottom:7px;font-family:"Arial",system-ui,sans-serif;font-weight:700}
-  .card .v{font-size:1.22rem;font-weight:900;color:#0b1626;font-family:"Arial Narrow","Arial",sans-serif;line-height:1.08}
-  .card .v .num{color:#0e5aa8}
-  .card .d{font-size:.72rem;color:#33414f;margin-top:8px;line-height:1.42;font-family:system-ui,-apple-system,sans-serif;max-width:150px}
-  ol.steps{margin:0;padding:0 0 0 1.2rem;display:flex;flex-direction:column;gap:10px;color:#c6d2e4;font-size:.9rem;line-height:1.55}
-  ol.steps li::marker{color:var(--stag);font-weight:700}
-  .links{display:flex;flex-wrap:wrap;gap:10px}
-  a.pill{
-    display:inline-block;padding:9px 16px;border:1px solid rgba(41,182,246,.45);border-radius:999px;
-    color:#eaf6ff;text-decoration:none;font-size:.86rem;font-weight:600;transition:background .18s,color .18s;
-  }
-  a.pill:hover{background:var(--stag);color:#061018}
-  .about{background:rgba(18,32,58,.45);border:1px solid rgba(59,110,169,.3);border-radius:16px;padding:26px 26px 22px}
-  .about p{color:#d2dcec;font-size:.95rem;line-height:1.7;margin:0 0 14px}
-  .about p:last-child{margin-bottom:0}
-  .about strong{color:#fff}
-  .about .blue{color:var(--stag)}
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-  .pillar{background:rgba(10,20,36,.6);border:1px solid rgba(41,182,246,.25);border-radius:12px;padding:16px}
-  .pillar .ph{font-family:"Arial Black","Arial Narrow",Arial,sans-serif;font-size:.9rem;color:#fff;letter-spacing:.14em;margin-bottom:8px}
-  .pillar .ph span{color:var(--stag)}
-  .pillar p{font-size:.8rem;color:#a7b5cc;line-height:1.5;margin:0}
-  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  .why .card{border-radius:14px}
-  .why .card::before,.why .card::after{display:none}
-  .why .card{background:rgba(18,32,58,.5);border:1px solid rgba(59,110,169,.35);width:auto;height:auto;border-radius:14px;padding:20px 20px;align-items:flex-start;justify-content:flex-start;text-align:left}
-  .why .card:hover{transform:translateY(-2px);transition:transform .18s}
-  .why .k{font-size:.66rem;letter-spacing:.16em;color:#7d8fb0;text-transform:uppercase;margin-bottom:6px}
-  .why .v{font-size:1.05rem;color:#fff}
-  .why .v .num{color:var(--stag)}
-  .why .d{max-width:none;color:#a7b5cc;font-size:.8rem}
-  .note{margin-top:2rem;font-size:.78rem;color:#63708a;line-height:1.6}
-  .note code{color:#93a2bd}
+:root{--felt:#073b2d;--felt2:#0d5841;--deep:#061a15;--wood:#8a4c25;--wood2:#c17a38;--gold:#e5b94d;--blue:#11baf4;--silver:#e9edf2;--muted:#b9c9c1;--panel:#102d24;--line:rgba(229,185,77,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#176449 0,transparent 52%),linear-gradient(180deg,#092b21,#04140f 75%);color:#f5f4eb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(4,20,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:950;letter-spacing:.16em;color:var(--gold);text-decoration:none}.brand b{color:#fff}.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{text-decoration:none;color:#d8e4dc;font-size:.9rem}.navlinks a:hover{color:var(--gold)}.nav .cta{background:var(--gold);color:#14251d;padding:10px 16px;border-radius:999px;font-weight:850}
+.hero{padding:54px 0 36px;text-align:center}.eyebrow{color:var(--blue);font-size:.75rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase}.hero h1{font-size:clamp(2.8rem,8vw,6.4rem);line-height:.9;letter-spacing:.045em;margin:24px 0 10px;text-shadow:0 5px 0 #17231e,0 10px 28px #0008}.hero h1 span{display:block;color:var(--silver);font-size:.36em;letter-spacing:.38em;margin-top:20px}.tagline{color:var(--blue);font-weight:950;letter-spacing:.2em;font-size:clamp(1rem,3vw,1.4rem);margin:24px 0}.intro{max-width:690px;margin:0 auto;color:#d2e0d8;font-size:1.08rem;line-height:1.75}
+.rack{width:min(660px,100%);margin:36px auto 8px;padding:14px;border:8px solid #8c4b22;border-radius:28px;background:linear-gradient(145deg,#c18446,#6d351b 48%,#b66d34);box-shadow:inset 0 0 0 3px #e0a66a,0 22px 45px #0009}
+.rackinner{padding:24px 12px;background:radial-gradient(ellipse at 50% 30%,#12664a,#073324 70%);border-radius:14px}
+.balls{display:grid;grid-template-columns:repeat(5,minmax(38px,72px));justify-content:center;gap:8px;margin:auto;max-width:410px}
+.ball{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:950;font-size:clamp(1rem,3vw,1.65rem);color:#151515;background:radial-gradient(circle at 32% 25%,#fff 0 8%,var(--ball) 27%,#000 115%);box-shadow:inset -8px -10px 14px #0007,inset 5px 5px 9px #fff8,0 5px 8px #0008;border:1px solid #ffffff80}
+.ball:nth-child(1){grid-column:3}.ball:nth-child(2){grid-column:2}.ball:nth-child(3){grid-column:4}.ball:nth-child(4){grid-column:1}.ball:nth-child(5){grid-column:3}.ball:nth-child(6){grid-column:5}.ball:nth-child(7){grid-column:2}.ball:nth-child(8){grid-column:4}.ball:nth-child(9){grid-column:1}.ball:nth-child(10){grid-column:3}.ball:nth-child(11){grid-column:5}.ball:nth-child(12){grid-column:2}.ball:nth-child(13){grid-column:4}.ball:nth-child(14){grid-column:3}
+.eight{grid-column:3;grid-row:3;background:radial-gradient(circle at 32% 25%,#666,#050505 68%);color:#fff;border:3px solid #aaa;z-index:2}
+.rackname{margin:18px auto 0;padding:10px;border-top:2px solid #e3b16c;text-align:center;color:#fff;font-weight:950;letter-spacing:.35em;text-shadow:0 2px 3px #000}
+.heroactions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:28px 0}.button{display:inline-block;text-decoration:none;padding:13px 20px;border-radius:999px;font-weight:850;border:1px solid var(--gold)}.button.primary{background:var(--gold);color:#17251d}.button.secondary{color:#fff;background:#08291f}
+section{padding:40px 0}.sectionhead{display:flex;align-items:center;gap:14px;margin:0 0 20px}.sectionhead:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--gold),transparent)}h2{font-size:1.15rem;letter-spacing:.18em;text-transform:uppercase;margin:0;color:var(--gold)}
+.panel{background:linear-gradient(145deg,rgba(21,66,49,.9),rgba(8,32,24,.94));border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 14px 30px #0003}.panel p{color:#d2dfd7;line-height:1.75;margin:0 0 12px}.panel p:last-child{margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:linear-gradient(145deg,#f4e7c7,#c6b17d);color:#1c281f;border-radius:16px;padding:20px;text-align:center;box-shadow:inset 0 0 0 2px #fff8,0 8px 18px #0004}.stat small{display:block;text-transform:uppercase;letter-spacing:.13em;font-weight:900;font-size:.68rem}.stat strong{display:block;font-size:1.65rem;margin:8px 0}.stat span{font-size:.75rem;color:#435044}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pillar{background:#0c2c21;border:1px solid var(--line);border-radius:16px;padding:22px}.number{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#17251d;font-weight:950;margin-bottom:12px}.pillar h3{margin:0 0 8px;color:#fff;letter-spacing:.1em}.pillar p{margin:0;color:var(--muted);line-height:1.65;font-size:.92rem}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#0b291f;border:1px solid var(--line);padding:20px;border-radius:14px}.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#05231a;font-weight:950;margin-bottom:12px}.step strong{display:block;margin-bottom:7px}.step p{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px}.links a{border:1px solid #2e8969;background:#0b3023;border-radius:999px;padding:10px 15px;text-decoration:none;font-size:.88rem}.links a:hover{border-color:var(--gold);color:var(--gold)}
+.note{font-size:.8rem;color:#91a79a;line-height:1.65;text-align:center;padding:30px 0 44px;border-top:1px solid var(--line);margin-top:25px}
+@media(max-width:760px){.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0}.navlinks{width:100%;justify-content:center;gap:15px;flex-wrap:wrap}.stats{grid-template-columns:repeat(2,1fr)}.pillars,.steps{grid-template-columns:1fr}.hero{padding-top:35px}.rack{border-width:5px;padding:8px}.rackinner{padding:18px 8px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat{padding:14px 8px}.stat strong{font-size:1.35rem}}
 </style>
 </head>
 <body>
-
-  <!-- PoolTable lockup logo: starburst mark, chrome PTBL, POOLTABLE, BREAK THE BLOCK. -->
-  <div class="table" role="img" aria-label="PoolTable rack — Spy Brands — BREAK THE BLOCK.">
-<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg">
-<defs><radialGradient id="g_ball" cx="0.3" cy="0.25" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.25"/><stop offset="0.7" stop-color="#000" stop-opacity="0.12"/><stop offset="1" stop-color="#000" stop-opacity="0.4"/></radialGradient><linearGradient id="g_shaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d7f5"/><stop offset="0.5" stop-color="#d9c9a3"/><stop offset="1" stop-color="#b8a27c"/></linearGradient><linearGradient id="g_felt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5c43"/><stop offset="1" stop-color="#072e22"/></linearGradient></defs>
-<rect width="760" height="560" rx="22" fill="url(#g_felt)"/><circle cx="380" cy="290" r="340" fill="#000" opacity="0.18"/>
-<g>
-<g><circle cx="370.0" cy="332" r="32" fill="#141414"/><circle cx="370.0" cy="332" r="32" fill="url(#g_ball)"/><circle cx="370.0" cy="332" r="19" fill="#f8f2e7"/><text x="370.0" y="342" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" fill="#161616">PTBL</text></g>
-<g><circle cx="337.0" cy="274" r="32" fill="#ffd23f"/><circle cx="337.0" cy="274" r="32" fill="url(#g_ball)"/><circle cx="337.0" cy="274" r="17" fill="#f8f2e7"/><text x="337.0" y="283" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">1</text></g>
-<g><circle cx="403.0" cy="274" r="32" fill="#1357c8"/><circle cx="403.0" cy="274" r="32" fill="url(#g_ball)"/><circle cx="403.0" cy="274" r="17" fill="#f8f2e7"/><text x="403.0" y="283" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">2</text></g>
-<g><circle cx="304.0" cy="216" r="32" fill="#cf3a33"/><circle cx="304.0" cy="216" r="32" fill="url(#g_ball)"/><circle cx="304.0" cy="216" r="17" fill="#f8f2e7"/><text x="304.0" y="225" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">3</text></g>
-<g><circle cx="370.0" cy="216" r="32" fill="#5a2f8f"/><circle cx="370.0" cy="216" r="32" fill="url(#g_ball)"/><circle cx="370.0" cy="216" r="17" fill="#f8f2e7"/><text x="370.0" y="225" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">4</text></g>
-<g><circle cx="436.0" cy="216" r="32" fill="#f47a20"/><circle cx="436.0" cy="216" r="32" fill="url(#g_ball)"/><circle cx="436.0" cy="216" r="17" fill="#f8f2e7"/><text x="436.0" y="225" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">5</text></g>
-<g><circle cx="271.0" cy="158" r="32" fill="#1c9e52"/><circle cx="271.0" cy="158" r="32" fill="url(#g_ball)"/><circle cx="271.0" cy="158" r="17" fill="#f8f2e7"/><text x="271.0" y="167" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">6</text></g>
-<g><circle cx="337.0" cy="158" r="32" fill="#8f2f2f"/><circle cx="337.0" cy="158" r="32" fill="url(#g_ball)"/><circle cx="337.0" cy="158" r="17" fill="#f8f2e7"/><text x="337.0" y="167" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">7</text></g>
-<g><circle cx="403.0" cy="158" r="32" fill="#f5f0e6"/><rect x="385.4" y="140.4" width="35.2" height="35.2" rx="0" fill="#f7d04e"/><circle cx="403.0" cy="158" r="32" fill="#f5f0e6"/><rect x="372.6" y="149.2" width="60.8" height="17.6" fill="none"/><path d="M403.0,158 m-32,0 a32,32 0 1 0 64,0 z" fill="#f7d04e"/><path d="M403.0,158 m-32,0 a32,32 0 0 1 64,0 z" fill="#f7d04e"/><circle cx="403.0" cy="158" r="32" fill="url(#g_ball)"/><circle cx="403.0" cy="158" r="17" fill="#f8f2e7"/><text x="403.0" y="167" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">9</text></g>
-<g><circle cx="469.0" cy="158" r="32" fill="#f5f0e6"/><rect x="451.4" y="140.4" width="35.2" height="35.2" rx="0" fill="#2956b8"/><circle cx="469.0" cy="158" r="32" fill="#f5f0e6"/><rect x="438.6" y="149.2" width="60.8" height="17.6" fill="none"/><path d="M469.0,158 m-32,0 a32,32 0 1 0 64,0 z" fill="#2956b8"/><path d="M469.0,158 m-32,0 a32,32 0 0 1 64,0 z" fill="#2956b8"/><circle cx="469.0" cy="158" r="32" fill="url(#g_ball)"/><circle cx="469.0" cy="158" r="17" fill="#f8f2e7"/><text x="469.0" y="167" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">10</text></g>
-<g><circle cx="238.0" cy="100" r="32" fill="#f5f0e6"/><rect x="220.4" y="82.4" width="35.2" height="35.2" rx="0" fill="#c0392b"/><circle cx="238.0" cy="100" r="32" fill="#f5f0e6"/><rect x="207.6" y="91.2" width="60.8" height="17.6" fill="none"/><path d="M238.0,100 m-32,0 a32,32 0 1 0 64,0 z" fill="#c0392b"/><path d="M238.0,100 m-32,0 a32,32 0 0 1 64,0 z" fill="#c0392b"/><circle cx="238.0" cy="100" r="32" fill="url(#g_ball)"/><circle cx="238.0" cy="100" r="17" fill="#f8f2e7"/><text x="238.0" y="109" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">11</text></g>
-<g><circle cx="304.0" cy="100" r="32" fill="#f5f0e6"/><rect x="286.4" y="82.4" width="35.2" height="35.2" rx="0" fill="#7b1fa2"/><circle cx="304.0" cy="100" r="32" fill="#f5f0e6"/><rect x="273.6" y="91.2" width="60.8" height="17.6" fill="none"/><path d="M304.0,100 m-32,0 a32,32 0 1 0 64,0 z" fill="#7b1fa2"/><path d="M304.0,100 m-32,0 a32,32 0 0 1 64,0 z" fill="#7b1fa2"/><circle cx="304.0" cy="100" r="32" fill="url(#g_ball)"/><circle cx="304.0" cy="100" r="17" fill="#f8f2e7"/><text x="304.0" y="109" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">12</text></g>
-<g><circle cx="370.0" cy="100" r="32" fill="#f5f0e6"/><rect x="352.4" y="82.4" width="35.2" height="35.2" rx="0" fill="#f47a20"/><circle cx="370.0" cy="100" r="32" fill="#f5f0e6"/><rect x="339.6" y="91.2" width="60.8" height="17.6" fill="none"/><path d="M370.0,100 m-32,0 a32,32 0 1 0 64,0 z" fill="#f47a20"/><path d="M370.0,100 m-32,0 a32,32 0 0 1 64,0 z" fill="#f47a20"/><circle cx="370.0" cy="100" r="32" fill="url(#g_ball)"/><circle cx="370.0" cy="100" r="17" fill="#f8f2e7"/><text x="370.0" y="109" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">13</text></g>
-<g><circle cx="436.0" cy="100" r="32" fill="#f5f0e6"/><rect x="418.4" y="82.4" width="35.2" height="35.2" rx="0" fill="#1c9e52"/><circle cx="436.0" cy="100" r="32" fill="#f5f0e6"/><rect x="405.6" y="91.2" width="60.8" height="17.6" fill="none"/><path d="M436.0,100 m-32,0 a32,32 0 1 0 64,0 z" fill="#1c9e52"/><path d="M436.0,100 m-32,0 a32,32 0 0 1 64,0 z" fill="#1c9e52"/><circle cx="436.0" cy="100" r="32" fill="url(#g_ball)"/><circle cx="436.0" cy="100" r="17" fill="#f8f2e7"/><text x="436.0" y="109" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">14</text></g>
-<g><circle cx="502.0" cy="100" r="32" fill="#f5f0e6"/><rect x="484.4" y="82.4" width="35.2" height="35.2" rx="0" fill="#00796b"/><circle cx="502.0" cy="100" r="32" fill="#f5f0e6"/><rect x="471.6" y="91.2" width="60.8" height="17.6" fill="none"/><path d="M502.0,100 m-32,0 a32,32 0 1 0 64,0 z" fill="#00796b"/><path d="M502.0,100 m-32,0 a32,32 0 0 1 64,0 z" fill="#00796b"/><circle cx="502.0" cy="100" r="32" fill="url(#g_ball)"/><circle cx="502.0" cy="100" r="17" fill="#f8f2e7"/><text x="502.0" y="109" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#161616">15</text></g>
-<g transform="translate(370,468)"><circle cx="0" cy="0" r="8" fill="#22a7ff"/><text x="16" y="5" font-family="Arial" font-weight="800" font-size="24" letter-spacing="4" fill="#fff">SPY BRANDS</text></g>
-<g><circle cx="175" cy="452" r="36" fill="#f5f7fa"/><circle cx="175" cy="452" r="36" fill="url(#g_ball)"/><g transform="translate(175,452)" stroke="#1e9cf0" stroke-width="3" stroke-linecap="round" fill="none"><circle cx="0" cy="0" r="7" fill="#22a7ff" stroke="none"/><circle cx="17" cy="-9" r="4" fill="#22a7ff" stroke="none"/><circle cx="-17" cy="-9" r="4" fill="#22a7ff" stroke="none"/><circle cx="16" cy="15" r="4" fill="#22a7ff" stroke="none"/><circle cx="-16" cy="15" r="4" fill="#22a7ff" stroke="none"/><path d="M0 0 L17 -9 M0 0 L-17 -9 M0 0 L16 15 M0 0 L-16 15"/></g></g>
-<g transform="rotate(-10 560 500)"><rect x="120" y="496" width="600" height="10" rx="5" fill="url(#g_shaft)"/><rect x="120" y="496" width="70" height="10" rx="5" fill="#7a3e2b"/><rect x="180" y="497" width="24" height="8" rx="4" fill="#5d4037"/><rect x="198" y="497.5" width="12" height="7" rx="3.5" fill="#1d4f8f"/></g>
-</g></svg>
+<header><div class="wrap nav"><a class="brand" href="#">🎱 <b>POOL</b>TABLE</a><nav class="navlinks" aria-label="Main navigation"><a href="#about">Our table</a><a href="#pool">The pool</a><a href="#delegate">Join in</a><a href="#links">Resources</a><a class="cta" href="#delegate">Rack 'em up</a></nav></div></header>
+<main>
+<div class="wrap hero">
+<div class="eyebrow">SpyBrands presents · Cardano community infrastructure</div>
+<div class="rack" role="img" aria-label="Original PoolTable billiards rack illustration with PTBL eight ball"><div class="rackinner"><div class="balls">
+<div class="ball" style="--ball:#f5c518">1</div><div class="ball" style="--ball:#2368df">2</div><div class="ball" style="--ball:#e43b35">3</div><div class="ball" style="--ball:#7136a8">4</div><div class="ball" style="--ball:#ed791e">5</div><div class="ball" style="--ball:#179c50">6</div><div class="ball" style="--ball:#9d2637">7</div><div class="ball eight">PTBL</div><div class="ball" style="--ball:#f5c518">9</div><div class="ball" style="--ball:#2368df">10</div><div class="ball" style="--ball:#e43b35">11</div><div class="ball" style="--ball:#7136a8">12</div><div class="ball" style="--ball:#ed791e">13</div><div class="ball" style="--ball:#179c50">14</div><div class="ball" style="--ball:#9d2637">15</div>
+</div><div class="rackname">SPYBRANDS</div></div></div>
+<h1>PTBL<span>POOLTABLE</span></h1><div class="tagline">BREAK THE BLOCK.</div>
+<p class="intro">A community-built corner of Cardano. We learn together, build useful infrastructure, and help keep the network open, resilient, and welcoming.</p>
+<div class="heroactions"><a class="button primary" href="#delegate">Join the table</a><a class="button secondary" href="#about">Meet the community</a></div>
 </div>
-
-  <div class="content">
-
-    <!-- POOL PARAMETERS -->
-    <h2>Pool at a glance</h2>
-    <div class="cards">
-      <div class="card"><div class="ball-sheen"></div><div class="k">Fixed fee</div><div class="v">340 <span class="num">₳</span></div><div class="d">Protocol minimum — low barrier for every delegator.</div></div>
-      <div class="card"><div class="ball-sheen"></div><div class="k">Margin</div><div class="v"><span class="num">0%</span></div><div class="d">No margin while we build stake. Rewards go to pool &amp; delegators.</div></div>
-      <div class="card"><div class="ball-sheen"></div><div class="k">Pledge (target)</div><div class="v"><span class="num">50,000 ₳</span></div><div class="d">Operator stake, grown transparently along the way.</div></div>
-      <div class="card"><div class="ball-sheen"></div><div class="k">Env</div><div class="v"><span class="num">Mainnet</span></div><div class="d">Independent room — operated by Spy Brands, US-based.</div></div>
-    </div>
-
-    <!-- ABOUT -->
-    <h2>Why PoolTable</h2>
-    <div class="about">
-      <p><strong>PoolTable is community infrastructure for Cardano.</strong> Our mission — from the playbook — is to <strong>strengthen Cardano by building community</strong>; our vision is to become a <strong>trusted community hub</strong>. This pool is built around <span class="blue">Observe &rarr; Build &rarr; Connect</span>: we learn the network, build useful infrastructure, and connect people to it.</p>
-      <p>We run an <strong>independent, learning-driven operation</strong> &mdash; US-based, hands-on, and transparent. We don&rsquo;t promise the biggest rewards or the largest pool. We build credibility through <strong>consistent operation, honest communication, and real participation</strong> in the Cardano ecosystem.</p>
-      <div class="pillars">
-        <div class="pillar"><div class="ph"><span>OBSERVE</span></div><p>We stay current with Cardano &mdash; protocol upgrades, Leios, and the wider ecosystem &mdash; before adopting anything.</p></div>
-        <div class="pillar"><div class="ph"><span>BUILD</span></div><p>Independent, reliable infrastructure. We reinvest into resilience, monitoring, and documentation &mdash; not shortcuts.</p></div>
-        <div class="pillar"><div class="ph"><span>CONNECT</span></div><p>We share what we learn, engage with the community, and support informed delegation.</p></div>
-      </div>
-    </div>
-
-    <!-- WHY DELEGATE -->
-    <h2>The Pool</h2>
-    <div class="why">
-      <div class="card"><div class="k">Independent</div><div class="v"><span class="num">Operator-run</span></div><div class="d">No corporate pool. A real operator putting in the hours, accountable to delegators.</div></div>
-      <div class="card"><div class="k">Community-first</div><div class="v"><span class="num">Observe &bull; Build &bull; Connect</span></div><div class="d">Engaged with SPO Academy, Discord, and the wider Cardano community.</div></div>
-      <div class="card"><div class="k">Transparent</div><div class="v"><span class="num">Open books</span></div><div class="d">Fees, pledge, and performance always visible. No surprises, no locked-in stake.</div></div>
-      <div class="card"><div class="k">Growing with you</div><div class="v"><span class="num">Learning pool</span></div><div class="d">Building toward a stronger, more decentralized Cardano &mdash; for everyone.</div></div>
-    </div>
-
-    <!-- DELEGATION -->
-    <h2>Delegate to PoolTable</h2>
-    <ol class="steps">
-      <li><strong>Get a wallet</strong> — Eternl, Yoroi or Typhon store your ADA and let you stake.</li>
-      <li><strong>Select PoolTable (PTBL)</strong> — search the pool by ticker <code>PTBL</code> in your wallet, or paste the pool ID (shown here the moment we&rsquo;re live on-chain).</li>
-      <li><strong>Confirm &amp; activate</strong> — your stake shows as delegating within 1&ndash;2 epochs; rewards appear after ~2 full epochs. No lock-in: undelegate or switch anytime.</li>
-    </ol>
-
-    <!-- LINKS -->
-    <h2>Check the pool</h2>
-    <div class="links">
-      <a class="pill" href="https://pool.pm/" target="_blank" rel="noopener">Live metrics · pool.pm</a>
-      <a class="pill" href="https://cardanoscan.io" target="_blank" rel="noopener">Cardanoscan</a>
-      <a class="pill" href="https://cardano.org/stake-pool-operation" target="_blank" rel="noopener">Delegating ADA (official guide)</a>
-      <a class="pill" href="https://eternl.io" target="_blank" rel="noopener">Eternl wallet</a>
-      <a class="pill" href="https://yoroi-wallet.com" target="_blank" rel="noopener">Yoroi wallet</a>
-      <a class="pill" href="https://discord.com/invite/cardano" target="_blank" rel="noopener">Operator on Cardano Discord</a>
-    </div>
-
-    <!-- FOOTER -->
-    <div class="note">
-      Public Cardano stake pool &middot; Ticker <code>PTBL</code> &middot; Mainnet &middot; Operated by <strong>Spy Brands</strong> &middot; BREAK THE BLOCK.
-      <br>Independent, community-first infrastructure. No guaranteed rewards &mdash; staking is always your choice.
-    </div>
-
-  </div>
-
+<div class="wrap">
+<section id="about"><div class="sectionhead"><h2>Pull up a chair</h2></div><div class="panel"><p><strong>PoolTable is community infrastructure for Cardano.</strong> We believe a stronger network grows from people who observe, build, share what they learn, and connect with one another.</p><p>We're an independent, hands-on operator run by SpyBrands. This is a learning-driven community project: practical infrastructure, honest updates, and an open invitation to take part. No corporate gloss, no promises of guaranteed rewards. Just people putting in the work.</p></div></section>
+<section id="pool"><div class="sectionhead"><h2>PTBL at a glance</h2></div><div class="stats">
+<div class="stat"><small>Network</small><strong>Mainnet</strong><span>Cardano</span></div>
+<div class="stat"><small>Fixed cost</small><strong>170 ₳</strong><span>Per epoch, pool cost</span></div>
+<div class="stat"><small>Margin</small><strong>0%</strong><span>Pool margin</span></div>
+<div class="stat"><small>Pledge</small><strong>100 ₳</strong><span>Registered pledge</span></div>
+</div><p style="color:#a9bdb1;font-size:.78rem;line-height:1.6;margin:12px 4px 0">Pool parameters shown from the on-chain registration query. Actual active stake, block production, and rewards depend on delegation and network conditions. Rewards are not guaranteed.</p></section>
+<section><div class="sectionhead"><h2>How we play</h2></div><div class="pillars">
+<article class="pillar"><div class="number">01</div><h3>OBSERVE</h3><p>Stay curious about Cardano: protocol upgrades, research, and ideas like Leios. Understand the table before making a move.</p></article>
+<article class="pillar"><div class="number">02</div><h3>BUILD</h3><p>Run independent infrastructure, improve resilience, monitor our nodes, and document what we learn along the way.</p></article>
+<article class="pillar"><div class="number">03</div><h3>CONNECT</h3><p>Share knowledge, welcome questions, and help people make informed choices about participating in Cardano.</p></article>
+</div></section>
+<section id="delegate"><div class="sectionhead"><h2>Join the game</h2></div><div class="steps">
+<div class="step"><strong>Choose a Cardano wallet</strong><p>Use a wallet that supports staking, such as Eternl or Yoroi. Keep control of your recovery phrase and never share it.</p></div>
+<div class="step"><strong>Find PoolTable</strong><p>Search for <b>PTBL</b> in your wallet, or use the pool ID:<br><code style="overflow-wrap:anywhere;color:#8ddfff">pool1t2vv62qdhj3k726rnqvxazwvxpnmsawpxnsedtud9eenx9r9ppe</code></p></div>
+<div class="step"><strong>Delegate and stay involved</strong><p>Confirm the delegation in your wallet. Delegation does not lock your ADA, and rewards are variable, not guaranteed. Check your wallet for current status.</p></div>
+</div></section>
+<section id="links"><div class="sectionhead"><h2>Around the table</h2></div><div class="links">
+<a href="https://pool.pm/" target="_blank" rel="noopener">pool.pm</a><a href="https://cardanoscan.io/" target="_blank" rel="noopener">Cardanoscan</a><a href="https://cardano.org/stake-pool-operation/" target="_blank" rel="noopener">Cardano staking guide</a><a href="https://eternl.io/" target="_blank" rel="noopener">Eternl wallet</a><a href="https://yoroi-wallet.com/" target="_blank" rel="noopener">Yoroi wallet</a><a href="https://discord.com/invite/cardano" target="_blank" rel="noopener">Cardano Discord</a><a href="https://spycrypto.github.io/pooltable/poolmeta.json" target="_blank" rel="noopener">Pool metadata</a>
+</div></section>
+<div class="note">POOLTABLE · PTBL · CARDANO MAINNET · OPERATED BY SPYBRANDS<br><strong style="color:#e5b94d;letter-spacing:.16em">BREAK THE BLOCK.</strong><br>Independent community infrastructure. Staking involves variable rewards and network risks. No guaranteed returns.</div>
+</div>
+</main>
 </body>
 </html>
